@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Cents</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#070b14;
+color:white;
+text-align:center;
+}
+
+.hidden{display:none}
+
+header{
+padding:50px;
+background:linear-gradient(135deg,#111a2e,#0b1220);
+}
+
+h1{margin:0;font-size:38px}
+
+.subtitle{opacity:0.8;margin-top:10px}
+
+.container{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.card{
+background:#121c33;
+padding:20px;
+border-radius:16px;
+width:260px;
+box-shadow:0 10px 25px rgba(0,0,0,0.5);
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.price{
+font-size:30px;
+color:#22c55e;
+margin:10px 0;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+background:#22c55e;
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{background:#16a34a}
+
+input{
+padding:12px;
+width:80%;
+margin:8px;
+border-radius:10px;
+border:none;
+}
+
+.section{padding:20px}
+
+.small{opacity:0.7;font-size:13px}
+
+.box{
+background:#121c33;
+padding:18px;
+border-radius:12px;
+margin:12px auto;
+width:85%;
+max-width:750px;
+text-align:left;
+line-height:1.7;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.footer{
+margin-top:40px;
+padding:30px;
+background:#0b1220;
+opacity:0.9;
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div id="home">
+<header>
+<h1>💰 Smart Cents</h1>
+<p class="subtitle">La nouvelle génération de gestion financière simplifiée</p>
+</header>
+
+<button onclick="next('form')">Créer mon compte 🚀</button>
+</div>
+
+<!-- FORM -->
+<div id="form" class="hidden section">
+<h2>📩 Création de ton espace Smart Cents</h2>
+
+<input id="nom" placeholder="Nom complet">
+<input id="email" placeholder="Email">
+
+<p class="small">Ton espace personnel est généré automatiquement</p>
+
+<button onclick="save()">Accéder au dashboard</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dash" class="hidden section">
+
+<h1>📊 Smart Cents Dashboard</h1>
+
+<div class="box">
+<h3>👤 Profil utilisateur</h3>
+<p><b>Nom :</b> <span id="dname"></span></p>
+<p><b>Email :</b> <span id="demail"></span></p>
+</div>
+
+<div class="box">
+<h3>🧠 Vision Smart Cents</h3>
+<p>
+Smart Cents est un système d’analyse financière simple qui t’aide à comprendre comment tu utilises ton argent et comment améliorer tes décisions.
+</p>
+<p>
+Ce n’est pas un système de promesse de gains, mais un outil d’éducation financière progressif.
+</p>
+</div>
+
+<div class="box">
+<h3>📈 Comment ça fonctionne</h3>
+<ul>
+<li>1. Tu crées ton profil</li>
+<li>2. Tu choisis un plan</li>
+<li>3. Tu reçois des analyses adaptées</li>
+<li>4. Tu améliores ta gestion financière</li>
+</ul>
+</div>
+
+<div class="box">
+<h3>🎯 Objectif</h3>
+<p>
+T’aider à développer une discipline financière solide et à mieux comprendre tes dépenses au quotidien.
+</p>
+</div>
+
+<button onclick="next('offers')">Voir les offres 💳</button>
+
+</div>
+
+<!-- OFFERS -->
+<div id="offers" class="hidden section">
+
+<h1>🔥 Plans Smart Cents</h1>
+
+<div class="container">
+
+<div class="card">
+<h3>Starter</h3>
+<div class="price">2€</div>
+<p>✔ Bases financières<br>✔ Conseils simples</p>
+<button onclick="pay(2)">Choisir</button>
+</div>
+
+<div class="card">
+<h3>Pro ⭐</h3>
+<div class="price">5€</div>
+<p>✔ Analyse avancée<br>✔ Stratégies personnalisées</p>
+<button onclick="pay(5)">Choisir</button>
+</div>
+
+<div class="card">
+<h3>Premium 👑</h3>
+<div class="price">10€</div>
+<p>✔ Coaching complet<br>✔ Suivi avancé</p>
+<button onclick="pay(10)">Choisir</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- PAYMENT -->
+<div id="payment" class="hidden section">
+
+<h2>💳 Paiement sécurisé PayPal</h2>
+
+<p>Clique pour finaliser ton accès :</p>
+
+<a id="payLink" href="#" target="_blank">
+<button>Payer maintenant</button>
+</a>
+
+<p class="small">Accès immédiat après paiement</p>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+Smart Cents © 2026 — Education financière simplifiée
+</div>
+
+<script>
+
+function next(page){
+document.getElementById('home').classList.add('hidden');
+document.getElementById('form').classList.add('hidden');
+document.getElementById('dash').classList.add('hidden');
+document.getElementById('offers').classList.add('hidden');
+document.getElementById('payment').classList.add('hidden');
+
+document.getElementById(page).classList.remove('hidden');
+}
+
+function save(){
+let nom = document.getElementById('nom').value;
+let email = document.getElementById('email').value;
+
+if(!nom || !email){
+alert("Remplis tous les champs");
+return;
+}
+
+localStorage.setItem('nom', nom);
+localStorage.setItem('email', email);
+
+document.getElementById('dname').innerText = nom;
+document.getElementById('demail').innerText = email;
+
+next('dash');
+}
+
+function pay(price){
+
+let link = "";
+
+if(price == 2){
+link = "https://www.paypal.me/Mouloudjisami/2";
+}
+
+if(price == 5){
+link = "https://www.paypal.me/Mouloudjisami/5";
+}
+
+if(price == 10){
+link = "https://www.paypal.me/Mouloudjisami/10";
+}
+
+document.getElementById('payLink').href = link;
+
+next('payment');
+}
+
+</script>
+
+</body>
+</html
